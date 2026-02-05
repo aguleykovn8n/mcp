@@ -8,7 +8,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy application code
 COPY server.py .
-COPY .env .
+
 
 # Expose port (FastMCP uses 8000 by default for SSE)
 EXPOSE 8000
