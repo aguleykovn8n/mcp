@@ -1,0 +1,18 @@
+services:
+  mcp-rag:
+    image: ghcr.io/coleam00/mcp-crawl4ai-rag:main
+    container_name: mcp-rag
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - TRANSPORT=sse
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY}
+      # Optional features
+      - USE_HYBRID_SEARCH=true
+      - USE_RERANKING=true
+      - USE_CONTEXTUAL_EMBEDDINGS=false
+    restart: always
